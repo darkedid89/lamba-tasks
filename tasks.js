@@ -1,7 +1,8 @@
 // Single source of the task list: index.html and task.html both render from it.
 // Order inside TASKS is the order of importance; a task's number is its position.
+// A task added later goes to the end: the texts quote the older ones by number.
 
-const UPDATED = '26.11.2026';
+const UPDATED = '03.12.2026';
 
 const PRIORITIES = {
   now: { label: '🔴 Сейчас', note: 'начать с этого' },
@@ -247,6 +248,32 @@ const TASKS = [
     ],
     done: 'Каждую неделю одно ручное дело становится агентом или правилом.',
   },
+  {
+    id: 'prices',
+    priority: 'now',
+    title: 'Поднять цены на пяти товарах по срезу 30.11',
+    summary: 'Пять товаров стоят ниже рынка больше чем на 10 %, а спрос на них держится. Новые цены выставить в Seller Central руками и 14 дней не трогать.',
+    type: 'Разово · на этой неделе',
+    link: { href: 'competitors-2026-11-30.html', text: 'Отчёт по конкурентам: откуда эти цены →' },
+    goal: 'Не отдавать товар дешевле, чем его покупают у конкурентов. Шаг — половина разрыва до рынка, поэтому и после повышения каждый товар остаётся дешевле рынка. Прибыль не упадёт, даже если продажи снизятся на 13–22 %.',
+    steps: [
+      'Erectonix 10 Lovpeak Tablets box (B0DXVRQHPH), аккаунт Versts: £10,99 → £11,99. Начать с него: сейчас цена стоит в зоне £10,01–£11,63, где комиссия Amazon съедает всю прибавку к £10.',
+      'Intense Plus 40 Tablets box (B0DPKYJ86V), аккаунт Lessint: £25,99 → £27,49.',
+      'V-Force MAX 40 Tablets (B0DWSZLY8P), аккаунт Versts: £24,89 → £26,99.',
+      'V-Force 25 Tablets doypack (B0F21V1HKT), аккаунт Versts: £16,99 → £18,49.',
+      'V-Force 15 Tablets doypack (B0DZXWB64N), аккаунт Versts: £13,99 → £14,99.',
+      'Где менять: Seller Central нужного аккаунта → Inventory → Manage All Inventory → найти товар по ASIN → новая цена → Save.',
+      'Через 15–30 минут открыть страницу каждого товара на Amazon и проверить, что покупатель видит новую цену. Осталась старая — посмотреть, не перекрывает ли её Sale Price или акция на товаре.',
+      'В панели «✅ Задачи» вкладки «📈 Эффективность» поставить галочки у пяти задач о цене и написать в комментарии дату смены.',
+      '14 дней эти цены не трогать. Бот увидит смену в ближайшем срезе, поставит товару «не трогать» и через две полные недели пришлёт итог задачей: оставить цену или вернуть.',
+    ],
+    done: 'На страницах Amazon у пяти товаров новые цены, в панели «✅ Задачи» пять задач о цене отмечены галочкой с датой смены.',
+    limits: [
+      'Цены на Amazon — только руками.',
+      'Остальные товары не трогать: их цена в пределах рынка или причина не в цене — разбор в отчёте.',
+      'Erectolon 40 Tablets box не трогать до 14.12: на нём идёт проверка прошлой смены цены.',
+    ],
+  },
 ];
 
 const WAITING = [
@@ -397,6 +424,13 @@ function renderTask(root) {
   head.appendChild(chips);
   head.appendChild(el('h1', null, number + '. ' + task.title));
   head.appendChild(el('p', 'lead', task.summary));
+  if (task.link) {
+    const more = el('p', 'task-link');
+    const link = el('a', null, task.link.text);
+    link.href = task.link.href;
+    more.appendChild(link);
+    head.appendChild(more);
+  }
   root.appendChild(head);
 
   if (task.need) root.appendChild(textBox('Нужно от Игоря', task.need, 'need'));
