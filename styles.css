@@ -205,6 +205,73 @@ footer {
   color: var(--muted);
   font-size: 13px;
 }
+/* report pages: key numbers and tables of prices */
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.key div {
+  padding: 14px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.key b {
+  display: block;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.key span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.box h2.inner { margin-top: 22px; }
+.table-wrap {
+  margin: 10px 0 4px;
+  overflow-x: auto;
+}
+table.data {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+table.data td:first-child { min-width: 170px; }
+table.data th, table.data td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+table.data th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+table.data tbody tr:last-child td { border-bottom: 0; }
+table.data .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+table.data .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.up { color: #1b6e3a; font-weight: 600; }
+a.button {
+  display: inline-block;
+  padding: 9px 18px;
+  background: var(--text);
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.task-link { margin: -12px 0 24px; }
 @media (max-width: 520px) {
   main { padding: 20px 14px 48px; }
   h1 { font-size: 23px; }
